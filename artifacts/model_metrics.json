@@ -1,0 +1,47 @@
+{
+  "selected_model": "random_forest",
+  "threshold": 0.3381382007563172,
+  "validation_cost": 2381.0,
+  "false_negative_cost": 5.0,
+  "candidates": {
+    "logistic_regression": {
+      "best_cv_pr_auc": 0.662140767594002,
+      "best_params": {
+        "classifier__C": 1.0
+      }
+    },
+    "random_forest": {
+      "best_cv_pr_auc": 0.6638096860676359,
+      "best_params": {
+        "classifier__max_depth": 8,
+        "classifier__n_estimators": 100
+      }
+    },
+    "gradient_boosting": {
+      "best_cv_pr_auc": 0.6590106856082789,
+      "best_params": {
+        "classifier__learning_rate": 0.05,
+        "classifier__max_iter": 100
+      }
+    }
+  },
+  "test_metrics": {
+    "auc_roc": 0.8418558991449017,
+    "pr_auc": 0.6469010006329678,
+    "precision": 0.45850914205344584,
+    "recall": 0.8716577540106952,
+    "f1": 0.6009216589861751,
+    "confusion_matrix": [
+      [
+        650,
+        385
+      ],
+      [
+        48,
+        326
+      ]
+    ]
+  },
+  "test_rows": 1409,
+  "train_rows": 5634
+}
