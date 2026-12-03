@@ -147,7 +147,7 @@ Start the application, then open http://127.0.0.1:8000/ in a browser:
 uvicorn src.api:app --host 127.0.0.1 --port 8000
 ```
 
-Fill in the customer fields and select **Predict customer churn**. The page displays the churn probability and a Low Risk or High Risk result.
+Fill in the customer fields and select **Predict customer churn**. The page displays the churn probability and a Low Risk or High Risk result. API and browser validation limit monthly charges to $18.25–$118.75, total charges to $18.80–$8,684.80, and tenure to 0–72 months.
 
 ## Business metric
 

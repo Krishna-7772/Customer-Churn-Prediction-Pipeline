@@ -21,7 +21,7 @@
   <div class="field"><label>Senior citizen</label><select name="SeniorCitizen"><option value="0">No</option><option value="1">Yes</option></select></div>
   <div class="field"><label>Partner</label><select name="Partner"><option>Yes</option><option>No</option></select></div>
   <div class="field"><label>Dependents</label><select name="Dependents"><option>No</option><option>Yes</option></select></div>
-  <div class="field"><label>Tenure (months)</label><input name="tenure" type="number" min="0" value="12" required></div>
+  <div class="field"><label>Tenure (months)</label><input name="tenure" type="number" min="0" max="72" value="12" required></div>
   <div class="field"><label>Phone service</label><select name="PhoneService"><option>Yes</option><option>No</option></select></div>
   <div class="field"><label>Multiple lines</label><select name="MultipleLines"><option>No</option><option>Yes</option><option>No phone service</option></select></div>
   <div class="field"><label>Internet service</label><select name="InternetService"><option>Fiber optic</option><option>DSL</option><option>No</option></select></div>
@@ -34,8 +34,8 @@
   <div class="field"><label>Contract</label><select name="Contract"><option>Month-to-month</option><option>One year</option><option>Two year</option></select></div>
   <div class="field"><label>Paperless billing</label><select name="PaperlessBilling"><option>Yes</option><option>No</option></select></div>
   <div class="field"><label>Payment method</label><select name="PaymentMethod"><option>Electronic check</option><option>Mailed check</option><option>Bank transfer (automatic)</option><option>Credit card (automatic)</option></select></div>
-  <div class="field"><label>Monthly charges</label><input name="MonthlyCharges" type="number" min="0" step="0.01" value="85" required></div>
-  <div class="field"><label>Total charges</label><input name="TotalCharges" type="number" min="0" step="0.01" value="1020"></div>
+  <div class="field"><label>Monthly charges</label><input name="MonthlyCharges" type="number" min="18.25" max="118.75" step="0.01" value="85" required></div>
+  <div class="field"><label>Total charges</label><input name="TotalCharges" type="number" min="18.80" max="8684.80" step="0.01" value="1020"></div>
   <button type="submit">Predict customer churn</button>
 </form><div id="result"></div></section></main>
 <script>

@@ -42,6 +42,26 @@ def test_api_payload_validation_rejects_negative_tenure():
         Customer(**payload)
 
 
+def test_api_rejects_extreme_monthly_charge():
+    from src.api import Customer
+    from pydantic import ValidationError
+
+    payload = {
+        "gender": "Female", "SeniorCitizen": 0, "Partner": "Yes", "Dependents": "No",
+        "tenure": 12, "PhoneService": "Yes", "MultipleLines": "No",
+        "InternetService": "Fiber optic", "OnlineSecurity": "No", "OnlineBackup": "Yes",
+        "DeviceProtection": "No", "TechSupport": "No", "StreamingTV": "Yes",
+        "StreamingMovies": "No", "Contract": "Month-to-month",
+        "PaperlessBilling": "Yes", "PaymentMethod": "Electronic check",
+        "MonthlyCharges": 800000000000.0, "TotalCharges": 1020.0,
+    }
+    try:
+        Customer(**payload)
+        assert False, "Extreme monthly charge should be rejected"
+    except ValidationError:
+        pass
+
+
 def test_api_health_and_prediction_with_trained_artifact():
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient

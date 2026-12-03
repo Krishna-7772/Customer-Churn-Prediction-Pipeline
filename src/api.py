@@ -16,7 +16,7 @@ class Customer(BaseModel):
     SeniorCitizen: int = Field(ge=0, le=1)
     Partner: str
     Dependents: str
-    tenure: float = Field(ge=0)
+    tenure: float = Field(ge=0, le=72)
     PhoneService: str
     MultipleLines: str
     InternetService: str
@@ -29,8 +29,8 @@ class Customer(BaseModel):
     Contract: str
     PaperlessBilling: str
     PaymentMethod: str
-    MonthlyCharges: float = Field(ge=0)
-    TotalCharges: Optional[float] = Field(default=None, ge=0)
+    MonthlyCharges: float = Field(ge=18.25, le=118.75)
+    TotalCharges: Optional[float] = Field(default=None, ge=18.8, le=8684.8)
 
 
 class PredictionResponse(BaseModel):
