@@ -1,5 +1,7 @@
 # Customer Churn Prediction Pipeline
 
+**GitHub repository:** https://github.com/Krishna-7772/Customer-Churn-Prediction-Pipeline
+
 An end-to-end supervised learning project using the IBM Telco Customer Churn dataset. It cleans and validates data, engineers features, compares tuned classifiers, and serves the selected model through FastAPI.
 
 ## Features
@@ -70,6 +72,41 @@ Train locally before building or mount `models/churn_pipeline.joblib` into the c
 
 ```powershell
 pytest
+```
+
+## Clone and run
+
+```powershell
+git clone https://github.com/Krishna-7772/Customer-Churn-Prediction-Pipeline.git
+cd Customer-Churn-Prediction-Pipeline
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+The repository already contains the trained model. To retrain it:
+
+```powershell
+python -m src.download_data
+python -m src.train
+```
+
+## Test the API
+
+```powershell
+uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000/docs` and use `POST /predict`. You can also verify the service with this PowerShell command:
+
+```powershell
+python -c "import json,urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/health'); print(r.read().decode())"
+```
+
+Run the automated tests:
+
+```powershell
+python -m pytest
 ```
 
 ## Business metric
