@@ -12,6 +12,7 @@ An end-to-end supervised learning project using the IBM Telco Customer Churn dat
 - PR-AUC-based model comparison and business-cost-based threshold selection
 - REST API with Swagger/ReDoc documentation
 - Docker deployment support
+- Browser-based web interface—no JSON or PowerShell knowledge required
 
 ## Setup
 
@@ -108,6 +109,16 @@ Run the automated tests:
 ```powershell
 python -m pytest
 ```
+
+## Browser web app
+
+Start the application, then open http://127.0.0.1:8000/ in a browser:
+
+```powershell
+uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+Fill in the customer fields and select **Predict customer churn**. The page displays the churn probability and a Low Risk or High Risk result.
 
 ## Business metric
 

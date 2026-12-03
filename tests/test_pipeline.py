@@ -67,3 +67,13 @@ def test_api_health_and_prediction_with_trained_artifact():
         result = response.json()
         assert 0.0 <= result["churn_probability"] <= 1.0
         assert result["prediction"] in {0, 1}
+
+
+def test_web_app_route():
+    from fastapi.testclient import TestClient
+    from src.api import app
+
+    with TestClient(app) as client:
+        response = client.get("/")
+        assert response.status_code == 200
+        assert "Customer Churn Predictor" in response.text

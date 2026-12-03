@@ -5,6 +5,7 @@ from typing import Optional
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 MODEL_PATH = Path("models/churn_pipeline.joblib")
@@ -54,6 +55,11 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+
+@app.get("/")
+def web_app():
+    return FileResponse("static/index.html")
 
 
 @app.get("/health")

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Customer Churn Predictor</title>
+  <style>
+    :root{font-family:Inter,Segoe UI,sans-serif;color:#172033;background:#eef3fb}*{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(135deg,#eef3fb,#f8fbff)}main{max-width:980px;margin:36px auto;padding:20px}
+    .card{background:white;border-radius:18px;padding:28px;box-shadow:0 16px 45px #3151701a}.header{display:flex;justify-content:space-between;align-items:center}
+    h1{margin:0;font-size:28px}.badge{padding:8px 12px;border-radius:999px;background:#eaf8ef;color:#18794e;font-weight:700;font-size:13px}
+    form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.field{display:flex;flex-direction:column;gap:6px}
+    label{font-size:13px;font-weight:700;color:#465166}input,select{height:42px;border:1px solid #d9e1ee;border-radius:9px;padding:8px 10px;background:white;font-size:14px}
+    button{grid-column:1/-1;height:46px;border:0;border-radius:10px;background:#3157d5;color:white;font-size:15px;font-weight:800;cursor:pointer}button:hover{background:#2447bc}
+    #result{display:none;margin-top:22px;padding:18px;border-radius:12px;border:1px solid #dce4f2}#result.high{background:#fff1f1;border-color:#ffcaca}#result.low{background:#edf8f1;border-color:#bfe5cb}
+    .prob{font-size:34px;font-weight:800}.message{font-weight:700}.error{color:#b42318}@media(max-width:760px){form{grid-template-columns:1fr 2fr}.header{align-items:flex-start}.badge{white-space:nowrap}@media(max-width:520px){form{grid-template-columns:1fr}.header{display:block}.badge{display:inline-block;margin-top:12px}}}
+  </style>
+</head>
+<body><main><section class="card"><div class="header"><div><h1>Customer Churn Predictor</h1><small>Subscription retention risk assessment</small></div><span class="badge" id="status">Checking model…</span></div>
+<form id="form">
+  <div class="field"><label>Gender</label><select name="gender"><option>Female</option><option>Male</option></select></div>
+  <div class="field"><label>Senior citizen</label><select name="SeniorCitizen"><option value="0">No</option><option value="1">Yes</option></select></div>
+  <div class="field"><label>Partner</label><select name="Partner"><option>Yes</option><option>No</option></select></div>
+  <div class="field"><label>Dependents</label><select name="Dependents"><option>No</option><option>Yes</option></select></div>
+  <div class="field"><label>Tenure (months)</label><input name="tenure" type="number" min="0" value="12" required></div>
+  <div class="field"><label>Phone service</label><select name="PhoneService"><option>Yes</option><option>No</option></select></div>
+  <div class="field"><label>Multiple lines</label><select name="MultipleLines"><option>No</option><option>Yes</option><option>No phone service</option></select></div>
+  <div class="field"><label>Internet service</label><select name="InternetService"><option>Fiber optic</option><option>DSL</option><option>No</option></select></div>
+  <div class="field"><label>Online security</label><select name="OnlineSecurity"><option>No</option><option>Yes</option><option>No internet service</option></select></div>
+  <div class="field"><label>Online backup</label><select name="OnlineBackup"><option>Yes</option><option>No</option><option>No internet service</option></select></div>
+  <div class="field"><label>Device protection</label><select name="DeviceProtection"><option>No</option><option>Yes</option><option>No internet service</option></select></div>
+  <div class="field"><label>Tech support</label><select name="TechSupport"><option>No</option><option>Yes</option><option>No internet service</option></select></div>
+  <div class="field"><label>Streaming TV</label><select name="StreamingTV"><option>No</option><option>Yes</option><option>No internet service</option></select></div>
+  <div class="field"><label>Streaming movies</label><select name="StreamingMovies"><option>No</option><option>Yes</option><option>No internet service</option></select></div>
+  <div class="field"><label>Contract</label><select name="Contract"><option>Month-to-month</option><option>One year</option><option>Two year</option></select></div>
+  <div class="field"><label>Paperless billing</label><select name="PaperlessBilling"><option>Yes</option><option>No</option></select></div>
+  <div class="field"><label>Payment method</label><select name="PaymentMethod"><option>Electronic check</option><option>Mailed check</option><option>Bank transfer (automatic)</option><option>Credit card (automatic)</option></select></div>
+  <div class="field"><label>Monthly charges</label><input name="MonthlyCharges" type="number" min="0" step="0.01" value="85" required></div>
+  <div class="field"><label>Total charges</label><input name="TotalCharges" type="number" min="0" step="0.01" value="1020"></div>
+  <button type="submit">Predict customer churn</button>
+</form><div id="result"></div></section></main>
+<script>
+const status=document.querySelector('#status'),form=document.querySelector('#form'),result=document.querySelector('#result');
+fetch('/health').then(r=>r.json()).then(d=>{status.textContent=d.model_loaded?'Model ready':'Model unavailable';status.style.background=d.model_loaded?'#eaf8ef':'#fff1f1'}).catch(()=>status.textContent='Service offline');
+form.addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));data.SeniorCitizen=Number(data.SeniorCitizen);for(const k of ['tenure','MonthlyCharges','TotalCharges'])data[k]=data[k]=== ''?null:Number(data[k]);result.style.display='block';result.className='';result.innerHTML='Calculating…';try{const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok)throw Error(d.detail||'Prediction failed');const high=d.prediction===1;result.className=high?'high':'low';result.innerHTML=`<div class="prob">${(d.churn_probability*100).toFixed(1)}%</div><div class="message">${high?'High risk — likely to churn':'Low risk — likely to stay'}</div><small>Decision threshold: ${(d.threshold*100).toFixed(1)}%</small>`}catch(err){result.className='';result.innerHTML=`<span class="error">${err.message}</span>`}});
+</script></body></html>
