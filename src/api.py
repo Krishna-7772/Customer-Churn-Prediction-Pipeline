@@ -6,6 +6,7 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 MODEL_PATH = Path("models/churn_pipeline.joblib")
@@ -57,9 +58,12 @@ app = FastAPI(
 )
 
 
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
 @app.get("/")
 def web_app():
-    return FileResponse("static/index.html")
+    return FileResponse("static/app.html")
 
 
 @app.get("/health")

@@ -96,4 +96,4 @@ def test_web_app_route():
     with TestClient(app) as client:
         response = client.get("/")
         assert response.status_code == 200
-        assert "Customer Churn Predictor" in response.text
+        assert "Churn Intelligence" in response.text

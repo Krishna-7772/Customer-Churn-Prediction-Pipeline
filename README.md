@@ -152,3 +152,44 @@ Fill in the customer fields and select **Predict customer churn**. The page disp
 ## Business metric
 
 The selected threshold is chosen using a default false-negative cost of 5 times a false-positive cost. This assumption can be changed in `src/evaluate.py` when retention costs are known.
+
+## Jupyter Notebook setup
+
+After cloning the repository, open PowerShell in the project folder and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\setup.ps1
+```
+
+This script:
+
+- Creates or uses `.venv`
+- Installs Jupyter, ipywidgets, Voilà, pandas, and visualization dependencies
+- Registers a `Python (Churn Pipeline)` Jupyter kernel
+- Recommends Python and Microsoft Jupyter VS Code extensions
+
+Open `Customer_Churn_Pipeline.ipynb` in VS Code and select **Python (Churn Pipeline)** as the kernel.
+
+Run Jupyter Notebook:
+
+```powershell
+.\.venv\Scripts\jupyter.exe notebook Customer_Churn_Pipeline.ipynb
+```
+
+Run the notebook as an interactive browser dashboard with Voilà:
+
+```powershell
+.\.venv\Scripts\voila.exe Customer_Churn_Pipeline.ipynb --port 8866
+```
+
+Open http://127.0.0.1:8866/
+
+## VS Code extensions
+
+The repository includes `.vscode/extensions.json`, `.vscode/settings.json`, and `.devcontainer/devcontainer.json`. VS Code will recommend:
+
+- Microsoft Python
+- Microsoft Jupyter
+- Jupyter Keymap
+- Jupyter Renderers
