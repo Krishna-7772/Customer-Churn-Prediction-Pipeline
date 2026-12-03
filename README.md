@@ -14,15 +14,44 @@ An end-to-end supervised learning project using the IBM Telco Customer Churn dat
 - Docker deployment support
 - Browser-based web interface—no JSON or PowerShell knowledge required
 
-## Setup
+## Manual setup in PowerShell
+
+Open PowerShell in the project folder, then run:
 
 ```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m src.download_data
 python -m src.train
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
 ```
+
+Open http://127.0.0.1:8000/ in a browser. Keep the PowerShell window open while using the web app.
+
+## One-file web app launcher
+
+To create the environment and open the web app without typing the setup commands manually:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\run_app.ps1
+```
+
+The script starts the API server and opens http://127.0.0.1:8000/ automatically.
+
+## One-file complete test
+
+To install dependencies, run unit tests, download the data, retrain the models, start the API, and test health and prediction endpoints:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\test_project.ps1
+```
+
+The script prints the health and prediction JSON responses and stops its temporary server when checks finish.
 
 ## API
 
